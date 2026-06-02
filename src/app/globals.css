@@ -7,9 +7,19 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-sans: var(--font-rethink-sans), "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-sans);
+  /* FYFX brand tokens */
+  --color-fyfx-blue: var(--fyfx-blue);
+  --color-fyfx-blue-light: var(--fyfx-blue-light);
+  --color-fyfx-blue-accent: var(--fyfx-blue-accent);
+  --color-fyfx-blue-deep: var(--fyfx-blue-deep);
+  --color-fyfx-link: var(--fyfx-link);
+  --color-fyfx-muted: var(--fyfx-muted);
+  --color-fyfx-muted-2: var(--fyfx-muted-2);
+  --color-fyfx-slate: var(--fyfx-slate);
+  --color-fyfx-teal: var(--fyfx-teal);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,24 +59,25 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* FundYourFX dark theme — extracted from live site computed styles */
+  --background: rgb(0, 2, 15); /* #00020F */
+  --foreground: rgb(255, 255, 255);
+  --card: rgba(255, 255, 255, 0.04);
+  --card-foreground: rgb(255, 255, 255);
+  --popover: rgb(0, 4, 31);
+  --popover-foreground: rgb(255, 255, 255);
+  --primary: rgb(33, 81, 242); /* #2151F2 */
+  --primary-foreground: rgb(255, 255, 255);
+  --secondary: rgba(34, 80, 239, 0.1);
+  --secondary-foreground: rgb(255, 255, 255);
+  --muted: rgba(255, 255, 255, 0.04);
+  --muted-foreground: rgb(167, 173, 190);
+  --accent: rgba(34, 80, 239, 0.2);
+  --accent-foreground: rgb(255, 255, 255);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgb(33, 81, 242);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -81,6 +92,16 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* FYFX brand palette */
+  --fyfx-blue: rgb(33, 81, 242); /* primary #2151F2 */
+  --fyfx-blue-light: rgb(76, 117, 225); /* gradient top */
+  --fyfx-blue-accent: rgb(10, 132, 255); /* active tab #0A84FF */
+  --fyfx-blue-deep: rgb(15, 44, 149); /* radial glow #0F2C95 */
+  --fyfx-link: rgb(122, 151, 247); /* link blue #7A97F7 */
+  --fyfx-muted: rgb(167, 173, 190); /* eyebrow/muted #A7ADBE */
+  --fyfx-muted-2: rgb(178, 178, 178); /* secondary muted #B2B2B2 */
+  --fyfx-slate: rgb(105, 114, 125); /* slate #69727D */
+  --fyfx-teal: rgb(19, 224, 179); /* newsletter hover #13E0B3 */
 }
 
 .dark {
@@ -127,4 +148,66 @@
   html {
     @apply font-sans;
   }
+}
+
+/* ===== FYFX global keyframes (extracted verbatim from fundyourfx.io) ===== */
+@keyframes fyfx-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fyfx-marquee-card-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fyfxPulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Shimmer gradient text used on key headings */
+.fyfx-gradient-text {
+  background-image: linear-gradient(
+    to right,
+    rgb(255, 255, 255) 10%,
+    rgb(122, 151, 247) 50%,
+    rgb(255, 255, 255) 90%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Section bottom radial glow */
+.fyfx-section-glow {
+  background-image: radial-gradient(
+    at 50% 100%,
+    rgb(15, 44, 149) 0%,
+    rgba(34, 80, 239, 0) 66%
+  );
+}
+
+/* Primary CTA gradient */
+.fyfx-btn-gradient {
+  background-image: linear-gradient(
+    rgb(76, 117, 225) 0%,
+    rgb(33, 81, 242) 100%
+  );
 }

@@ -1,0 +1,82 @@
+﻿├── [.amazonq]
+│   ├── [cli-agents]
+│   │   ├── clone-website.json
+│   ├── [rules]
+│   │   ├── project.md
+├── [.augment]
+│   ├── [commands]
+│   │   ├── clone-website.md
+├── [.claude]
+│   ├── [skills]
+│   │   ├── [clone-website]
+│   │   │   ├── SKILL.md
+├── [.codex]
+│   ├── [skills]
+│   │   ├── [clone-website]
+│   │   │   ├── SKILL.md
+├── [.continue]
+│   ├── [commands]
+│   │   ├── clone-website.md
+│   ├── [rules]
+│   │   ├── project.md
+├── [.cursor]
+│   ├── [commands]
+│   │   ├── clone-website.md
+│   ├── [rules]
+│   │   ├── project.mdc
+├── [.gemini]
+│   ├── [commands]
+│   │   ├── clone-website.toml
+├── [.opencode]
+│   ├── [commands]
+│   │   ├── clone-website.md
+├── [.windsurf]
+│   ├── [workflows]
+│   │   ├── clone-website.md
+├── [docs]
+│   ├── [design-references]
+│   │   ├── comparison.png
+│   ├── [research]
+│   │   ├── INSPECTION_GUIDE.md
+├── [public]
+│   ├── [images]
+│   ├── [seo]
+│   ├── [videos]
+├── [scripts]
+│   ├── sync-agent-rules.sh
+│   ├── sync-skills.mjs
+├── [src]
+│   ├── [app]
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   ├── [components]
+│   │   ├── [ui]
+│   │   │   ├── button.tsx
+│   ├── [hooks]
+│   ├── [lib]
+│   │   ├── utils.ts
+│   ├── [types]
+├── .aider.conf.yml
+├── .clinerules
+├── .dockerignore
+├── .nvmrc
+├── .windsurfrules
+├── AGENTS.md
+├── CHANGELOG.md
+├── CLAUDE.md
+├── components.json
+├── docker-compose.yml
+├── Dockerfile
+├── Dockerfile.dev
+├── eslint.config.mjs
+├── GEMINI.md
+├── LICENSE
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── project_structure.txt
+├── README.md
+├── tsconfig.json
